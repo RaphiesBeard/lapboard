@@ -506,6 +506,7 @@ function renderHelp(){
   if(view.tab==="riders") body=sec("Finding your results",[
     step("Open the results page","Use the link the organisers share. No account is needed."),
     step("Pick your series and race","Each published race lists Men and Women separately, with your position, total time and gap to the winner."),
+    step("Lap times","Each rider's lap times are listed under their name: <i>L1</i> is the first lap, including the start."),
     step("Reading the gap","<i>+0:42</i> means you finished on the same lap as the winner, 42 seconds behind. <i>−1 lap</i> means the leader lapped you once. The winner's lap count is shown above each table."),
     step("DNF and DNS","DNF means you started but didn't finish. DNS means you were checked in but never crossed the line."),
     step("Find yourself","Tap <i>Find a rider</i> on the home page and type your name or number to see all your results, across every series."),
@@ -689,7 +690,7 @@ function renderResults(race,s){
   return `<div class="stack">${Object.entries(CATS).map(([cat,label])=>{ const rows=pub.rows[cat]||[]; if(!rows.length)return "";
     const win=rows[0];
     return `<div class="card"><div class="spread"><h2>${label}</h2>${win&&/^\d+$/.test(win.pos)?`<span class="small muted">Winner: ${win.laps} laps</span>`:""}</div><div class="tbl-wrap"><table><thead><tr><th>Pos</th><th>Rider</th><th class="r">Time</th><th class="r">Gap</th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td class="pos">${esc(r.pos)}</td><td><span class="plate-sm">${r.num}</span> ${esc(r.name)}</td><td class="r t">${r.time!=null?fmt(r.time):"–"}</td><td class="r t">${esc(r.gap)}</td></tr>`).join("")}
+    ${rows.map(r=>`<tr><td class="pos">${esc(r.pos)}</td><td><span class="plate-sm">${r.num}</span> ${esc(r.name)}${(r.lapTimes||[]).length?`<div class="laps">${r.lapTimes.map((v,i)=>`<span><b class="ln">L${i+1}</b>${fmt(v)}</span>`).join("")}</div>`:""}</td><td class="r t">${r.time!=null?fmt(r.time):"–"}</td><td class="r t">${esc(r.gap)}</td></tr>`).join("")}
     </tbody></table></div></div>`}).join("")}
     <p class="note">Published ${new Date(pub.at).toLocaleDateString()} · ${race.durationMin||45} minute race</p></div>`;
 }
@@ -842,7 +843,8 @@ document.addEventListener("click",e=>{
   else if(act==="checknone") setRace(race.id,{checkedIn:[]});
   else if(act==="publish"){ const s=series[race.seriesId]; const {out}=rankings(race,s,Date.now()); const rows={};
     for(const cat in out) rows[cat]=out[cat].map(r=>({rid:r.x.id,pos:r.pos,num:r.x.rider.num,name:r.x.rider.name,laps:r.laps,
-      lapsText:r.status==="dns"?"–":r.behind?`${r.laps} (−${r.behind})`:String(r.laps),time:r.status==="fin"||r.status==="nofin"?r.time:null,gap:r.gap}));
+      lapsText:r.status==="dns"?"–":r.behind?`${r.laps} (−${r.behind})`:String(r.laps),time:r.status==="fin"||r.status==="nofin"?r.time:null,gap:r.gap,
+      lapTimes:r.status==="dns"?[]:r.x.lapTimes.map(v=>Math.round(v/1000)*1000)}));
     setRace(race.id,{published:{at:Date.now(),rows},status:"published"}); toast("Results published"); go({tab:"results"}); }
 });
 document.addEventListener("change",e=>{

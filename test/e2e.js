@@ -265,6 +265,7 @@ let fails=0; const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m); if(!c)fails++}
   await p.route('**/test/seed.js',async r=>{const res=await r.fetch();let body=await res.text();body+=`;window.__SEED['races/bc-r1'].published=${JSON.stringify(pub)};`;r.fulfill({response:res,body})});
   await p.goto(U+'#/r/bc-r1');await p.waitForTimeout(300);
   ok(await p.isVisible('text=Winner: 10 laps'),'public results page shows published results');
+  ok(await p.evaluate(()=>{const s=document.querySelector('#app tbody tr .laps');return !!s&&s.querySelectorAll('span').length>=8&&s.textContent.startsWith('L1')}),'public results show lap times');
   await p.screenshot({path:shots+'/p-results.png',fullPage:true});
   await p.click('.crumbs button:not(.navback) >> nth=1');await p.waitForTimeout(100);await p.click('[data-tab=standings]');await p.waitForTimeout(100);
   ok(await p.isVisible('text=Pts'),'public standings visible');
