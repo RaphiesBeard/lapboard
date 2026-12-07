@@ -5,7 +5,7 @@
   --accent:#e2530f; --accent-fg:#ffffff;
   --mud:#6b5a43; --ok:#2f7d3b; --warn:#b26a00; --bad:#b3261e;
   --plate:#ffffff; --plate-fg:#111311; --plate-line:#1d211c;
-  --due:#ffd8c2; --over:#ffe6a8;
+  --due:#ffd8c2; --over:#ffe6a8; --plate-due:#ffc59e;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -14,13 +14,13 @@
   --fg:#eef0ea; --muted:#a3aa9d; --accent:#ff7a3d; --accent-fg:#1a0b03;
   --mud:#c9b28f; --ok:#6cc47a; --warn:#f0ad3c; --bad:#ff8a80;
   --plate:#f4f5f1; --plate-fg:#111311; --plate-line:#f4f5f1;
-  --due:#5a2f17; --over:#4f3d0f; color-scheme:dark}}
+  --due:#5a2f17; --over:#4f3d0f; --plate-due:#ff9d5c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141613; --surface:#1d201b; --sunk:#262a24; --line:#3a3f36;
   --fg:#eef0ea; --muted:#a3aa9d; --accent:#ff7a3d; --accent-fg:#1a0b03;
   --mud:#c9b28f; --ok:#6cc47a; --warn:#f0ad3c; --bad:#ff8a80;
   --plate:#f4f5f1; --plate-fg:#111311; --plate-line:#f4f5f1;
-  --due:#5a2f17; --over:#4f3d0f; color-scheme:dark}
+  --due:#5a2f17; --over:#4f3d0f; --plate-due:#ff9d5c; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--fg)}
 body{font-family:var(--body);font-size:15px;line-height:1.45;padding-inline:16px;padding-block:0 48px}
@@ -88,7 +88,7 @@ label.f input,label.f select{color:var(--fg);font-size:15px}
 .plate{position:relative;border:3px solid var(--plate-line);background:var(--plate);color:var(--plate-fg);border-radius:9px;min-height:72px;padding:4px 2px 16px;font-family:var(--display);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
 .plate .lp{position:absolute;left:0;right:0;bottom:3px;font-family:var(--body);font-size:11px;font-weight:600;color:#5f665b}
 .plate .cat{position:absolute;top:3px;left:6px;font-family:var(--body);font-size:10px;font-weight:700;color:#5f665b}
-.plate.due{background:var(--due);}
+.plate.due{background:var(--plate-due);border-color:var(--plate-due)}
 .plate.due .lp,.plate.due .cat{color:#3b1a08}
 .plate.over{border-color:var(--warn);border-style:dashed}
 .plate.fin{background:var(--sunk);color:var(--muted);border-color:var(--line)}
